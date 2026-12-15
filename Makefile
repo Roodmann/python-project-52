@@ -3,5 +3,7 @@ build:
 setup: install collectstatic migrate
 render-start:
 	gunicorn task_manager.wsgi
+install:
+	uv sync
 
 
