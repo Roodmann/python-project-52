@@ -117,6 +117,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [
     BASE_DIR / 'assets',
 ]
+TAILWIND_CLI_SRC_CSS = BASE_DIR / "assets/css/source.css"
 
 
 # Email
