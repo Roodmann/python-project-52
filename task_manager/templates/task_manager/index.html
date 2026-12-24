@@ -1,0 +1,41 @@
+{% load tailwind_cli %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менеджер задач</title>
+    <!-- Эта магия подключит сгенерированный Tailwind CSS -->
+    {% tailwind_css %}
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    
+    <!-- Меню -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex flex-wrap gap-6 items-center">
+            <a href="/" class="font-bold text-xl hover:text-blue-200">Менеджер задач</a>
+            <a href="/users/" class="hover:underline">Пользователи</a>
+            <a href="/login/" class="hover:underline">Вход</a>
+            <a href="/register/" class="hover:underline">Регистрация</a>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="container mx-auto p-6 flex-grow">
+        
+        <!-- Флеш-сообщения (ОБЯЗАТЕЛЬНО role="alert" для тестов!) -->
+        {% if messages %}
+            {% for message in messages %}
+                <div role="alert" class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4 rounded">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">Менеджер задач</h1>
+        <p class="text-gray-600">Добро пожаловать в систему управления задачами!</p>
+        
+    </main>
+
+</body>
+</html>

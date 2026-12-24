@@ -12,23 +12,29 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import dj_database_url
+import os
+from dotenv import load_dotenv
+
+# Загружаем переменные из файла .env (если он есть, то есть локально у тебя)
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# берём значения из окружения. Если их нет, используем запасные варианты.
+SECRET_KEY = os.getenv('SECRET_KEY', '$dp6e0886cm)od3=db6ne=$wp-=aih$0o%j_a9)@xgk+epcwqi')
+DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-@bzpmexb+wy@m*d7inehx%8unzyiezc$t_knq#*3&d#3&47ov-'
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
+ # Разрешенные хосты
 ALLOWED_HOSTS = ['webserver', '127.0.0.1', 'localhost', 'python-project-52-n7sp.onrender.com']
 
-
+# База данных
+DATABASES = {
+        'default': dj_database_url.config(
+            default='sqlite:///db.sqlite3',
+            conn_max_age=600
+        )
+    }
 # Application definition
 
 INSTALLED_APPS = [
@@ -38,6 +44,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_tailwind_cli',
+    'task_manager'
 ]
 
 MIDDLEWARE = [
@@ -68,18 +76,6 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'task_manager.wsgi.application'
-
-
-# Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-
-
-DATABASES = {
-        'default': dj_database_url.config(
-            default='sqlite:///db.sqlite3',
-            conn_max_age=600
-        )
-    }
 
 
 # Password validation
@@ -117,7 +113,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles' 
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_DIRS = [
+    BASE_DIR / 'assets',
+]
 
 
 # Email
@@ -128,3 +127,9 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Говорим Tailwind'у, в каком приложении искать шаблоны для сканирования
+TAILWIND_APP_NAME = 'task_manager'
+
+# Говорим, где лежит наш главный CSS-файл (относительно папки static приложения)
+TAILWIND_CSS_PATH = 'css/styles.css'
