@@ -16,16 +16,13 @@ import sys
 import os
 from dotenv import load_dotenv
 
-# Загружаем переменные из файла .env (если он есть, то есть локально у тебя)
+
 load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# берём значения из окружения. Если их нет, используем запасные варианты.
-SECRET_KEY = os.getenv('SECRET_KEY', '$dp6e0886cm)od3=db6ne=$wp-=aih$0o%j_a9)@xgk+epcwqi')
-import os
-
+SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-fallback-key-for-dev-only')
 
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
@@ -166,16 +163,14 @@ STORAGES = {
 TESTING = 'test' in sys.argv
 
 if TESTING:
-    
     STORAGES = {
         "staticfiles": {
             "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
         },
     }
 else:
-    
     STORAGES = {
         "staticfiles": {
-            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+            "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
         },
     }

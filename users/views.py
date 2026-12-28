@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.views import LoginView, LogoutView
@@ -8,10 +8,12 @@ from django.contrib import messages
 from django.contrib.auth.models import User
 from .forms import UserCreateForm, UserUpdateForm
 
+
 class UserListView(ListView):
     model = User
     template_name = 'users/user_list.html'
     context_object_name = 'users'
+
 
 class UserCreateView(SuccessMessageMixin, CreateView):
     model = User
@@ -19,6 +21,7 @@ class UserCreateView(SuccessMessageMixin, CreateView):
     template_name = 'users/user_create.html'
     success_url = reverse_lazy('login')
     success_message = "Пользователь успешно зарегистрирован"
+
 
 class UserUpdateView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixin, UpdateView):
     model = User
@@ -35,6 +38,7 @@ class UserUpdateView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixi
         messages.error(self.request, "У вас нет прав для изменения")
         return redirect('users:user_list')
 
+
 class UserDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = User
     template_name = 'users/user_delete.html'
@@ -48,6 +52,7 @@ class UserDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
         messages.success(request, "Пользователь успешно удален")
         return super().delete(request, *args, **kwargs)
 
+
 class CustomLoginView(SuccessMessageMixin, LoginView):
     template_name = 'users/login.html'
     success_url = reverse_lazy('index')
@@ -58,6 +63,7 @@ class CustomLoginView(SuccessMessageMixin, LoginView):
     def form_valid(self, form):
         messages.success(self.request, "Вы залогинены")
         return super().form_valid(form)
+
 
 class CustomLogoutView(LogoutView):
     def dispatch(self, request, *args, **kwargs):
