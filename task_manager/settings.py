@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import dj_database_url
+import sys
 import os
 from dotenv import load_dotenv
 
@@ -23,7 +24,24 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # берём значения из окружения. Если их нет, используем запасные варианты.
 SECRET_KEY = os.getenv('SECRET_KEY', '$dp6e0886cm)od3=db6ne=$wp-=aih$0o%j_a9)@xgk+epcwqi')
+import os
+
+
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
+
+if DEBUG:
+    STORAGES = {
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
+else:
+
+    STORAGES = {
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+    }
 
  # Разрешенные хосты
 ALLOWED_HOSTS = ['webserver', '127.0.0.1', 'localhost', 'python-project-52-n7sp.onrender.com']
@@ -46,7 +64,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_tailwind_cli',
-    'task_manager'
+    'task_manager',
+    'users'
 ]
 
 MIDDLEWARE = [
@@ -65,7 +84,7 @@ ROOT_URLCONF = 'task_manager.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'task_manager' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -143,3 +162,20 @@ STORAGES = {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
+
+TESTING = 'test' in sys.argv
+
+if TESTING:
+    
+    STORAGES = {
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
+else:
+    
+    STORAGES = {
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+    }
