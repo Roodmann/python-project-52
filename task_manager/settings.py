@@ -62,7 +62,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_tailwind_cli',
     'task_manager',
-    'users'
+    'users',
+    'statuses',
 ]
 
 MIDDLEWARE = [
@@ -174,3 +175,5 @@ else:
             "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
         },
     }
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'index'
