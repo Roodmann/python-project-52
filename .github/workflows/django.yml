@@ -15,10 +15,10 @@ jobs:
         python-version: ["3.12"]
 
     steps:
-    # Замени SHA_HASH_1 на реальный хеш из первой команды!
+
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
     
-    # Замени SHA_HASH_2 на реальный хеш из второй команды!
+
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
       with:
