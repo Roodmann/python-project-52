@@ -34,5 +34,8 @@ jobs:
         uv sync --locked --no-build
         
     - name: Run Tests
+      env:
+        SECRET_KEY: 'test-key-not-for-production'
+        DEBUG: 'True'
       run: |
-        uv run python manage.py test
+          uv run --no-build python manage.py test
