@@ -24,7 +24,7 @@ jobs:
         
     - name: Install Dependencies
       run: |
-          uv sync --locked
+          uv sync --locked --no-build
         
         
     - name: Run Tests
