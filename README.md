@@ -3,6 +3,7 @@
 [![hexlet-check](https://github.com/Roodmann/python-project-52/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Roodmann/python-project-52/actions)
 [![Deployed on Render](https://img.shields.io/badge/Deployed%20on-Render-0070F3?style=flat-square&logo=render)](https://python-project-52-n7sp.onrender.com)
 [![Django CI](https://github.com/Roodmann/python-project-52/actions/workflows/django.yml/badge.svg)](https://github.com/Roodmann/python-project-52/actions/workflows/django.yml)
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=Roodmann_python-project-52&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Roodmann_python-project-52)
 На практике узнаете о проектировании баз данных, PaaS, мониторинге ошибок, ORM, фреймворке Django, шаблонизации и Tailwind CSS.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/python
