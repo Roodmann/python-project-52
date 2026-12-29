@@ -35,4 +35,4 @@ jobs:
         
     - name: Run Tests
       run: |
-        uv run --no-build python manage.py test
+        uv run --locked --no-build python manage.py test
